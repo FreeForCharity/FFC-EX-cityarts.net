@@ -26,6 +26,7 @@ import {
   relative,
   rss,
   searchEntry,
+  stripTags,
 } from './events.mjs'
 
 const toPosix = (path) => path.replaceAll('\\', '/')
@@ -66,12 +67,13 @@ export function pages(dir) {
 
 /** Plain text of a page's own main part, without the parts filled from the lists. */
 function pageText(html) {
-  const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'))
-  return main
+  const own = html
+    .slice(html.indexOf('<main'), html.indexOf('</main>'))
     .replace(/<!-- fill:[\s\S]*?<!-- \/fill -->/g, ' ')
     .replace(/<h2 class="title">[\s\S]*?<\/h2>/, ' ')
-    .replace(/<(script|style|noscript|select)\b[\s\S]*?<\/\1>/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(/<(noscript|select)\b[\s\S]*?<\/\1>/g, ' ')
+    .replace(/<\/|<br/g, ' $&')
+  return stripTags(own)
     .replace(/&(?:nbsp|laquo|raquo|mdash|rarr);/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')

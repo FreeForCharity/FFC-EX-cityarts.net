@@ -8,6 +8,7 @@
 // feed that is down can never empty the pages.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
+import { stripTags } from './events.mjs'
 
 const FEED = 'https://feeds.feedburner.com/CityArts'
 const FILE = 'data/podcast.json'
@@ -35,7 +36,7 @@ function field(xml, tag) {
 
 // Plain paragraphs only: nothing from the feed is ever used as markup.
 export function plainText(markup) {
-  return decode(markup.replace(/<(br|\/p|\/div|\/li)\b[^>]*>/gi, '\n').replace(/<[^>]*>/g, ''))
+  return decode(stripTags(markup.replace(/<(br|\/p|\/div|\/li)\b[^>]*>/gi, '\n$&')))
     .replace(/[ \t\u00a0]+/g, ' ')
     .split(/\s*\n\s*/)
     .map((line) => line.trim())

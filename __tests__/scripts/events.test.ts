@@ -18,6 +18,8 @@ const recording = (title: string, date: string) => ({
   text: 'About <the> show',
 })
 
+type Entry = { slug: string; recording?: { date: string } }
+
 const lists = {
   events: [
     {
@@ -43,7 +45,7 @@ const on = (day: string) => new Date(`${day}T20:00:00Z`)
 describe('events', () => {
   it('keeps an event upcoming through its own day in San Francisco', () => {
     const during = join(lists, new Date('2027-03-02T07:30:00Z')) // 11:30 pm on March 1 there
-    expect(during.upcoming.map((e) => e.slug)).toEqual(['ann'])
+    expect(during.upcoming.map((e: Entry) => e.slug)).toEqual(['ann'])
     const after = join(lists, new Date('2027-03-02T08:20:00Z'))
     expect(after.upcoming).toEqual([])
     expect(after.past[0].slug).toBe('ann')
@@ -53,9 +55,9 @@ describe('events', () => {
 
   it('gives an event the recording that followed it, and other recordings their own page', () => {
     const { past, alone } = join(lists, on('2026-12-27'))
-    expect(past.find((e) => e.slug === 'jose')?.recording?.date).toBe('2026-06-21')
-    expect(past.find((e) => e.slug === 'marlon')?.recording).toBeUndefined()
-    expect(alone.map((e) => e.slug)).toEqual(['jose-andres-2019-01-06'])
+    expect(past.find((e: Entry) => e.slug === 'jose')?.recording?.date).toBe('2026-06-21')
+    expect(past.find((e: Entry) => e.slug === 'marlon')?.recording).toBeUndefined()
+    expect(alone.map((e: Entry) => e.slug)).toEqual(['jose-andres-2019-01-06'])
   })
 
   it('compares names without accents or lead-ins, and never on one shared word', () => {
