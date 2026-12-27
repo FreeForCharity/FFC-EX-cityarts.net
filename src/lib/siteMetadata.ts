@@ -33,17 +33,9 @@ export const siteMetadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [...siteConfig.keywords],
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-snippet': -1,
-      'max-image-preview': 'large',
-      'max-video-preview': -1,
-    },
-  },
+  // This is a preview of a site that is live at www.cityarts.net. It stays out of
+  // search engines until City Arts & Lectures decides to switch.
+  robots: { index: false, follow: false },
   alternates: {
     canonical: siteUrl('/'),
   },

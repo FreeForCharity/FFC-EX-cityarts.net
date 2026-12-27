@@ -46,10 +46,10 @@ describe('Site metadata', () => {
     expect(twitter.site).toBe(twitterSite())
   })
 
-  it('should allow indexing and following', () => {
+  it('should keep the preview out of search engines', () => {
     const robots = siteMetadata.robots as Record<string, unknown>
-    expect(robots.index).toBe(true)
-    expect(robots.follow).toBe(true)
+    expect(robots.index).toBe(false)
+    expect(robots.follow).toBe(false)
   })
 
   it('should define icon and manifest paths', () => {

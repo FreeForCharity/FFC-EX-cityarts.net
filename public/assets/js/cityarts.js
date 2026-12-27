@@ -1,0 +1,83 @@
+/*
+ * City Arts & Lectures, static copy.
+ * Does what the WordPress theme's own script did on these pages: the menu, the
+ * search box, the two slide shows and the "Never miss a show" bar. Based on the
+ * City Arts 2023 theme by Ann Oyama (GPL).
+ */
+;(function ($) {
+  'use strict'
+  var root = document.documentElement
+  root.className = root.className.replace('no-js', 'js')
+
+  $(function () {
+    var $header = $('#header')
+    var $toggle = $('#menu-toggle')
+    var small = window.matchMedia('(max-width: 1080px)')
+
+    $toggle.on('click', function () {
+      var open = $header.toggleClass('menu-open').hasClass('menu-open')
+      $toggle
+        .toggleClass('open', !open)
+        .attr({ 'aria-expanded': open, 'aria-label': open ? 'close navigation' : 'open navigation' })
+    })
+
+    // Top items only open their list, as on the live site.
+    $('#header-nav > li.nolink > a').on('click', function (e) {
+      e.preventDefault()
+      if (small.matches) {
+        var $sub = $(this).next('.sub-menu').toggleClass('open')
+        $(this).attr('aria-expanded', $sub.hasClass('open'))
+      }
+    })
+
+    // The magnifying glass opens the search box in the header.
+    $('.searchlink a').on('click', function (e) {
+      e.preventDefault()
+      var open = $('#searchform').toggleClass('show').hasClass('show')
+      $('.searchlink').toggleClass('open', open)
+      $(this).attr('aria-expanded', open)
+      if (open) $('#s').trigger('focus')
+    })
+
+    // Links that leave the site from page text open in a new tab.
+    $('.slide a, .content a, .content2 a').each(function () {
+      if (/^https?:/i.test(this.getAttribute('href') || '') && this.host !== location.host) {
+        $(this).attr({ target: '_blank', rel: 'noopener' })
+      }
+    })
+
+    // "Never miss a show" bar.
+    $('#donate-bar h2').on('click', function (e) {
+      e.preventDefault()
+      $('body').removeClass('bannerClosed')
+    })
+    $('#donate-close').on('click', function (e) {
+      e.preventDefault()
+      $('body').addClass('bannerClosed')
+    })
+
+    if ($('.hero-carousel .slide').length > 1) {
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      $('.hero-carousel').slick({ autoplay: !still, autoplaySpeed: 4000, dots: true })
+    }
+    var $events = $('.events-carousel')
+    if ($events.length) {
+      var narrow = window.matchMedia('(max-width: 980px)')
+      var arrange = function () {
+        var on = $events.hasClass('slick-initialized')
+        if (narrow.matches && on) $events.slick('unslick')
+        else if (!narrow.matches && !on) {
+          $events.slick({
+            dots: false,
+            infinite: false,
+            speed: 300,
+            slidesToShow: 5,
+            slidesToScroll: 5,
+          })
+        }
+      }
+      narrow.addEventListener('change', arrange)
+      arrange()
+    }
+  })
+})(window.jQuery)
