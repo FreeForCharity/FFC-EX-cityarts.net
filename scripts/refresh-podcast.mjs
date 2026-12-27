@@ -56,7 +56,6 @@ export function parseFeed(xml) {
     const date = new Date(field(item, 'pubDate'))
     const title = plainText(field(item, 'title')).replace(/\n/g, ' ')
     const id = field(item, 'guid') || audio
-    const picture = item.match(/<itunes:image\b[^>]*\bhref="(https:[^"]+)"/)
     if (!title || !audio.startsWith('https://') || Number.isNaN(date.getTime())) continue
     shows.push({
       id,
@@ -64,7 +63,6 @@ export function parseFeed(xml) {
       date: date.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }),
       seconds: seconds(field(item, 'itunes:duration')),
       audio,
-      ...(picture && { image: decode(picture[1]) }),
       text: plainText(field(item, 'content:encoded') || field(item, 'description')),
     })
   }
@@ -94,7 +92,7 @@ async function main() {
   const fresh = parseFeed(await answer.text())
   if (!fresh.length) throw new Error('The feed held no shows. The saved list stays.')
   const list = merge(saved, fresh)
-  writeFileSync(FILE, JSON.stringify(list, null, 1) + '\n')
+  writeFileSync(FILE, JSON.stringify(list, null, 2) + '\n')
   console.log(
     `${fresh.length} shows in the feed, ${list.length} in the list, newest ${list[0].date}.`
   )

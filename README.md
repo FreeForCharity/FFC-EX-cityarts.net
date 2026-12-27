@@ -8,9 +8,16 @@ www.cityarts.net; nothing here changes it.
 - **The copied pages:** `public/`, one folder per page. Styles, scripts and pictures are in
   `public/assets/`
 - **Policy pages and footer strip:** `src/`, from FFC's Footer-Only Template
-- **Not copied:** single pages and audio for past events, the older pages of the past-event and
-  audio lists, and anything that needs a server (site search, giving and membership forms, the
-  contact form, the poster shop). Those links open the live site
+- **Events, radio dates and recordings:** `data/`. Add an event to `data/events.json` and every list,
+  the search and the events feed follow. `scripts/fill-pages.mjs` puts them into the pages when the
+  site is built, and the built site is what visitors see
+- **Every day** just after midnight in San Francisco the site is built again: past events move to the
+  past list, and new shows arrive from City Arts & Lectures' public podcast feed. GitHub pauses
+  daily jobs in a repository with no changes for 60 days; one change or a click in Actions restarts it
+- **Audio** plays from City Arts & Lectures' own podcast host, through its own download counter
+- **Still on the live site:** the card forms for donations, membership and gift certificates, the
+  contact form, the poster shop's checkout, the theater PDFs, and past events that were never on the
+  podcast. Everything the site leans on is listed in the issues
 - **Fonts:** Libre Franklin, a free font close to the Benton Sans on the live site. The files and
   their licence (SIL Open Font License 1.1) are in `public/assets/fonts/`; nothing loads from Adobe
 
