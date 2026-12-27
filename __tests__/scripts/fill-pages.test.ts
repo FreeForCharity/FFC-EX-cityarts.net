@@ -39,4 +39,12 @@ describe('fill-pages', () => {
       )
     }
   })
+
+  it('takes only a Microsoft form for the contact page', () => {
+    expect(run(`m.contactForm('') === ''`)).toBe('true')
+    expect(run(`m.contactForm('https://forms.office.com/r/abc123')`)).toContain(
+      'src="https://forms.office.com/r/abc123?embed=true"'
+    )
+    expect(run(`m.contactForm('https://forms.example.com/r/abc')`)).toMatch(/^ERROR /)
+  })
 })
