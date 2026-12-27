@@ -47,6 +47,14 @@
       }
     })
 
+    // A gift made from an event's page keeps the event's name, as on the live site.
+    var event = new URLSearchParams(location.search).get('event')
+    if (event && /^[\w-]+$/.test(event)) {
+      $('#live-donate').attr('href', function (i, href) {
+        return href + '?event=' + event + '&qty=1'
+      })
+    }
+
     // "Never miss a show" bar. Where it is only a link to the Donations page, leave it one.
     $('#donate-bar h2:not(.plain)').on('click', function (e) {
       e.preventDefault()

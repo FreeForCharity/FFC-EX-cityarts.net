@@ -7,6 +7,7 @@
 <meta name="description" content="City Arts &amp; Lectures: live &amp; on public radio">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../favicon.ico">
+<link rel="alternate" type="application/rss+xml" title="City Arts &amp; Lectures events" href="../feed.xml">
 <link rel="stylesheet" href="../assets/vendor/font-awesome/css/font-awesome.min.css">
 <link rel="stylesheet" href="../assets/css/cityarts.css">
 <link rel="stylesheet" href="../assets/css/static-copy.css">
@@ -72,18 +73,19 @@
 </li>
 <li id="nav-menu-item-3367" class="searchlink menu-item menu-item-type-custom menu-item-object-custom"><a href="../search/" class="menu-link main-menu-link"><span class="acc">Search</span><span class="fas fa-search"></span><span class="fas fa-times"></span></a></li>
 </ul></nav>
-		<form method="get" id="searchform" action="https://www.cityarts.net/">
+		<form method="get" id="searchform" action="../search/">
 		<label for="s" class="hidden">Search for:</label>
-		<input type="text" class="field text" name="s" id="s" placeholder="Search" /><input type="submit" class="submit button" name="submit" id="searchsubmit" value="Search" />
+		<input type="text" class="field text" name="s" id="s" placeholder="Search" /><input type="submit" class="submit button" id="searchsubmit" value="Search" />
 	</form>
 	<a class="searchbutton mobile" href="../search/" aria-label="Open search form"><span class="acc">Search</span><span class="fas fa-search"></span></a>
 </header>
 <main id="main" tabindex="-1">
-<div class="post"><h2 class="title">Search</h2><div class="content">
-<form method="get" action="https://www.cityarts.net/" class="search-live"><label for="s2" class="hidden">Search for:</label><input type="text" class="field text" name="s" id="s2" placeholder="Search"><input type="submit" class="submit button" id="searchsubmit2" value="Search"></form>
-<p>Search runs on the live site, www.cityarts.net.</p>
-</div></div>
-<div class="content2"><p><img src="../assets/img/city-arts-red.png" alt="City Arts &amp; Lectures - Live and on Public Radio" width="680" height="341"></p></div>
+<h2 class="title">Search</h2><div class="content">
+<form method="get" action="../search/" class="search-page" role="search"><label for="s2" class="hidden">Search for:</label><input type="text" class="field text" name="s" id="s2" placeholder="Search"><input type="submit" class="submit button" id="searchsubmit2" value="Search"></form>
+<p id="search-count" role="status">Search every page, event and recording on this site.</p>
+<noscript><p>Search needs JavaScript. You can also look through <a href="../past/archive/">past events and recordings by year</a>.</p></noscript>
+<div id="search-results"></div>
+</div>
 </main>
 <footer id="footer">
 	<nav aria-label="Footer Navigation" class="col left">
@@ -93,7 +95,7 @@
 			<li><a target="_blank" rel="noopener" aria-label="Facebook" href="https://www.facebook.com/CityArtsSF/"><span class="fas fa-facebook"></span><span class="acc">Facebook</span></a></li>
 			<li><a target="_blank" rel="noopener" aria-label="Twitter" href="https://twitter.com/cityartssf"><span class="fas fa-twitter"></span><span class="acc">Twitter</span></a></li>
 			<li><a target="_blank" rel="noopener" aria-label="Instagram" href="https://www.instagram.com/cityartssf/"><span class="fas fa-instagram"></span><span class="acc">Instagram</span></a></li>
-			<li><a target="_blank" rel="noopener" aria-label="Events RSS" href="https://www.cityarts.net/feed/"><span class="fas fa-rss"></span><span class="acc">Events RSS</span></a></li>
+			<li><a target="_blank" rel="noopener" aria-label="Events RSS" href="../feed.xml"><span class="fas fa-rss"></span><span class="acc">Events RSS</span></a></li>
 			<li><a target="_blank" rel="noopener" aria-label="Podcast" href="http://feeds.cityarts.net/CityArts"><span class="fas fa-podcast"></span><span class="acc">Podcast</span></a></li>
 		</ul>
 	</nav>
@@ -127,5 +129,6 @@
 </div>
 <script src="../assets/vendor/jquery.min.js"></script>
 <script src="../assets/js/cityarts.js"></script>
+<script src="../assets/js/search.js"></script>
 <footer id="ffc-standard-footer" style="clear:both;font-size:14px;line-height:1.6;text-align:center;padding:14px 12px;position:relative;z-index:1"><nav aria-label="Policies" style="margin-bottom:6px"><a href="../privacy-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Privacy Policy</a><a href="../cookie-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Cookie Policy</a><a href="../terms-of-service/" style="color:inherit;text-decoration:underline;margin:0 .5em">Terms of Service</a><a href="../donation-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Donation Policy</a><a href="../vulnerability-disclosure-policy/" style="color:inherit;text-decoration:underline;margin:0 .5em">Vulnerability Disclosure</a><a href="../security-acknowledgements/" style="color:inherit;text-decoration:underline;margin:0 .5em">Security Acknowledgements</a><a href="https://github.com/FreeForCharity/FFC-EX-cityarts.net#manage-this-site" rel="noopener" style="color:inherit;text-decoration:underline;margin:0 .5em">Manage this site</a></nav><p style="margin:0">&copy; 2026 | Supported by <a href="https://freeforcharity.org" style="color:inherit;text-decoration:underline">Free For Charity</a> | <a href="#" id="ffc-cookie-settings" style="color:inherit;text-decoration:underline">Cookie settings</a></p></footer><div id="ffc-cookie-notice" role="dialog" aria-label="Cookie notice" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:640px;margin:0 auto;background:#fff;color:#222;border:1px solid rgba(0,0,0,.2);border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.2);padding:14px 16px;font-size:14px;line-height:1.5"><p style="margin:0 0 10px">This site uses cookies it needs to work and, with your consent, cookies that help us understand how visitors use it. See our <a href="../cookie-policy/" style="color:inherit;text-decoration:underline">Cookie Policy</a>.</p><button type="button" data-ffc-consent="accept" style="margin-right:8px!important;padding:6px 14px!important;border:0!important;border-radius:4px!important;background:#333!important;color:#fff!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Accept</button><button type="button" data-ffc-consent="decline" style="padding:6px 14px!important;border:1px solid #222!important;border-radius:4px!important;background:#fff!important;color:#222!important;cursor:pointer;font:inherit;opacity:1!important;visibility:visible!important">Decline</button></div><script>(function(){var n=document.getElementById("ffc-cookie-notice");if(!n)return;var has=/(?:^|;\s*)cookie-consent=/.test(document.cookie);if(!has)n.hidden=false;function set(a){var p={necessary:true,functional:a,analytics:a,marketing:false};document.cookie="cookie-consent="+encodeURIComponent(JSON.stringify(p))+"; path=/; max-age=31536000; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");n.hidden=true;}n.addEventListener("click",function(e){var v=e.target&&e.target.getAttribute("data-ffc-consent");if(v)set(v==="accept");});var s=document.getElementById("ffc-cookie-settings");if(s)s.addEventListener("click",function(e){e.preventDefault();n.hidden=false;});})();</script><script id="ffc-brand-match">(function(){var f=document.getElementById("ffc-standard-footer");if(!f||!window.getComputedStyle)return;var g=getComputedStyle;function bg(el){while(el){var c=g(el).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c))return c;el=el.parentElement;}return "";}var src=document.querySelector("#colophon,#main-footer,.site-footer,#footer,footer:not(#ffc-standard-footer)")||document.body;function down(el){var w=el.getBoundingClientRect().width,k=el.querySelectorAll("*");for(var i=0;i<k.length&&i<60;i++){var c=g(k[i]).backgroundColor;if(c&&c!=="transparent"&&!/rgba\([^)]*,\s*0\)/.test(c)&&k[i].getBoundingClientRect().width>=w*0.9)return {c:c,el:k[i]};}return null;}var s=g(src),own=g(src).backgroundColor,d=(src!==document.body&&(!own||own==="transparent"||/rgba\([^)]*,\s*0\)/.test(own)))?down(src):null;if(d)s=g(d.el);f.style.background=d?d.c:bg(src);f.style.color=s.color;f.style.fontFamily=s.fontFamily;var n=document.getElementById("ffc-cookie-notice");if(n){var b=g(document.body);n.style.fontFamily=b.fontFamily;var a=document.querySelector("main a,#content a,.entry-content a,a");var acc=n.querySelector("[data-ffc-consent=accept]");if(a&&acc){var c=g(a).color,m=/rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c);if(m&&(0.2126*m[1]+0.7152*m[2]+0.0722*m[3])<140)acc.style.setProperty("background",c,"important");}}})();</script></body>
 </html>
