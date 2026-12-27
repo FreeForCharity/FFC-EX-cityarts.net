@@ -3,6 +3,13 @@
 #preview-note a { color: #fff; text-decoration: underline; }
 /* The pictures carry their size so the page doesn't jump; keep their shape. */
 .slide img, .event-photo { height: auto; }
+/* Show the first slide and the first five events at once, so the page doesn't jump when the slide shows start. */
+.js .hero-carousel:not(.slick-initialized) { display: block; }
+.js .hero-carousel:not(.slick-initialized) .slide + .slide { display: none; }
+@media (min-width: 981px) {
+  .js .events-carousel:not(.slick-initialized) { visibility: visible; height: auto; }
+  .js .events-carousel:not(.slick-initialized) .event-fp:nth-child(n + 6) { display: none; }
+}
 main:focus { outline: none; }
 .slick-arrow:focus-visible, .slick-dots button:focus-visible { outline: 2px solid rgb(194, 28, 36) !important; outline-offset: 2px; }
 #donate-bar h2 a { display: block; }
@@ -16,8 +23,8 @@ ul.spaced li { margin-bottom: 16px; }
 .student-photos img { display: inline-block; vertical-align: bottom; }
 table.affiliates { border-collapse: collapse; width: 612px; max-width: 100%; font-size: 12px; font-weight: bold; }
 .affiliates th { text-align: left; padding: 12px 0; }
-.affiliates td { padding: 11px 0; border-top: 1px solid #000; }
-.affiliates .state th { border-top: 1px solid #000; padding: 1px 0; font-size: 14.5px; }
+.affiliates td { padding: 10px 0; border-top: 1px solid #000; }
+.affiliates .state th { border-top: 1px solid #000; padding: 1px 0; font-size: 16px; }
 .affiliates td:nth-child(2), .affiliates th:nth-child(2) { width: 106px; }
 .affiliates td:nth-child(3), .affiliates th:nth-child(3) { width: 134px; }
 .store-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 50px 32px; padding: 37px 10px 0; text-align: center; }
@@ -31,6 +38,8 @@ table.affiliates { border-collapse: collapse; width: 612px; max-width: 100%; fon
 @media (max-width: 650px) { .content2 .alignleft, .content2 .alignright { float: none; width: auto !important; } }
 @media (max-width: 650px) { .levels th { width: auto; padding-right: 12px; } }
 @media (max-width: 1080px) { .content2 { clear: both; } }
+/* On a wide screen the station table runs past the text column, as on the live site. */
+@media (min-width: 1081px) { table.affiliates { max-width: none; } }
 /* The bar at the bottom of the window covers the end of the page: leave the room under the last strip. */
 @media (min-width: 1081px) {
   .bannerClosed #footer { padding-bottom: 20px; }
