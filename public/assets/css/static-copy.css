@@ -29,10 +29,9 @@ table.affiliates { border-collapse: collapse; width: 612px; max-width: 100%; fon
 .affiliates td:nth-child(3), .affiliates th:nth-child(3) { width: 134px; }
 .store-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 50px 32px; padding: 37px 10px 0; text-align: center; }
 .store-item img { width: 100%; height: auto; display: block; }
-.store-item a { color: #000; font-weight: normal; }
-.store-item a:hover { color: rgb(194, 28, 36); }
+.store-item a { font-weight: normal; }
 .store-title { display: block; margin-top: 12px; }
-.store-price { font-size: 22px; font-weight: bold; }
+.store-price { font-size: 22px; font-weight: 400; }
 .map-embed { display: block; width: 100%; height: 420px; margin-bottom: 26px; }
 @media (max-width: 980px) { .store-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; padding-left: 0; padding-right: 0; } }
 @media (max-width: 650px) { .content2 .alignleft, .content2 .alignright { float: none; width: auto !important; } }
