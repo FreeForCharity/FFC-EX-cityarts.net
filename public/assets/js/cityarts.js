@@ -55,6 +55,25 @@
       })
     }
 
+    // The contact form writes an email in the visitor's own email app.
+    $('.mail-form').on('submit', function (e) {
+      e.preventDefault()
+      var name = $.trim($('#c-name').val())
+      var text = $('#c-message').val() + (name ? '\r\n\r\n' + name : '')
+      location.href =
+        $(this).attr('action') +
+        '?subject=' +
+        encodeURIComponent('Message from the website' + (name ? ' from ' + name : '')) +
+        '&body=' +
+        encodeURIComponent(text)
+    })
+
+    // The membership form is only for printing.
+    $('#member-form').on('submit', function (e) {
+      e.preventDefault()
+      window.print()
+    })
+
     // "Never miss a show" bar. Where it is only a link to the Donations page, leave it one.
     $('#donate-bar h2:not(.plain)').on('click', function (e) {
       e.preventDefault()

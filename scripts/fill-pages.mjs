@@ -7,8 +7,10 @@
  * A page marks a part with `<!-- fill:NAME -->` and `<!-- /fill -->`. The
  * names come from `listParts()` in events.mjs, plus:
  *
- *   zeffy-donate   the Zeffy form for the address in data/giving.json. With no
- *                  address the page keeps its labelled sample.
+ *   zeffy-donate, zeffy-membership, zeffy-gift
+ *                  the Zeffy forms for the addresses in data/giving.json. With
+ *                  no address the page stays as it is.
+ *   contact-form   a Microsoft form in place of the one that writes an email.
  *
  *   node scripts/fill-pages.mjs [outDir]       (default: out)
  *
@@ -48,6 +50,20 @@ export function zeffyForm(address, title) {
     `allow="payment" loading="lazy"></iframe>\n` +
     `<p class="small"><a href="${base}${kind}/${name}">Open this form on Zeffy</a></p>`
   )
+}
+
+const panel = (form, title) =>
+  form &&
+  `<section class="way" aria-labelledby="way-zeffy">\n<h3 id="way-zeffy">${title}</h3>\n${form}\n</section>`
+
+/** A Microsoft Forms contact form in the page, or '' to keep the one that writes an email. */
+export function contactForm(address) {
+  if (!address) return ''
+  if (!/^https:\/\/forms\.(office\.com|cloud\.microsoft)\/[\w/.?=&%-]+$/.test(address)) {
+    throw new Error(`data/giving.json: "${address}" is not the address of a Microsoft form`)
+  }
+  const src = `${address}${address.includes('?') ? '&' : '?'}embed=true`
+  return `<iframe class="zeffy-form" title="Contact form" src="${escape(src)}" loading="lazy"></iframe>`
 }
 
 /** Puts the parts into one page. A part with no new text keeps what the page has. */
@@ -92,6 +108,15 @@ function main(out) {
   const parts = {
     ...listParts(joined),
     'zeffy-donate': zeffyForm(giving.zeffy.donate, 'Donation form on Zeffy'),
+    'zeffy-membership': panel(
+      zeffyForm(giving.zeffy.membership, 'Membership form on Zeffy'),
+      'Become a member through Zeffy'
+    ),
+    'zeffy-gift': panel(
+      zeffyForm(giving.zeffy.gift, 'Gift certificate form on Zeffy'),
+      'Buy a gift certificate through Zeffy'
+    ),
+    'contact-form': contactForm(giving.contactForm),
   }
 
   const index = []
