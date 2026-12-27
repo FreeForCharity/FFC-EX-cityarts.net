@@ -33,8 +33,15 @@ export default function NotFound() {
             is wrong with your browser and no action is needed on your side.
           </p>
           <p className="mb-[30px] text-[14px] font-[500] leading-[25px] text-[#666]">
-            Head back to the {siteConfig.name} home page to keep exploring, or use one of the links
-            below.
+            This preview copy holds the main pages only. Past events and their recordings are on the
+            official site,{' '}
+            <a
+              href="https://www.cityarts.net/past/"
+              className="text-[#005BB7] font-[700] underline decoration-dotted hover:decoration-solid transition-all"
+            >
+              www.cityarts.net
+            </a>
+            . You can also use one of the links below.
           </p>
 
           <ul className="list-disc pl-[40px] pb-[23px] leading-[26px] mb-[30px] space-y-[10px] text-[14px]">
@@ -48,18 +55,26 @@ export default function NotFound() {
             </li>
             <li className="text-[#666] font-[500]">
               <Link
-                href="/privacy-policy"
+                href="/events/"
                 className="text-[#005BB7] font-[700] underline decoration-dotted hover:decoration-solid transition-all"
               >
-                Privacy Policy
+                Upcoming events
               </Link>
             </li>
             <li className="text-[#666] font-[500]">
               <Link
-                href="/terms-of-service"
+                href="/audio/"
                 className="text-[#005BB7] font-[700] underline decoration-dotted hover:decoration-solid transition-all"
               >
-                Terms of Service
+                Listen online
+              </Link>
+            </li>
+            <li className="text-[#666] font-[500]">
+              <Link
+                href="/contact/"
+                className="text-[#005BB7] font-[700] underline decoration-dotted hover:decoration-solid transition-all"
+              >
+                Contact
               </Link>
             </li>
           </ul>
