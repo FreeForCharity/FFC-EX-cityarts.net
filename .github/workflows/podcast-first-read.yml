@@ -1,5 +1,5 @@
 name: First read of the City Arts podcast feed
-# Temporary: runs once on this branch to save the first list, then is deleted here.
+# Temporary (second try, the folder was missing): runs once on this branch to save the first list, then is deleted here.
 on:
   push:
     branches: ['claude/podcast-list']
