@@ -24,6 +24,17 @@ export const escape = (text) =>
 
 export const today = (now = new Date()) => now.toLocaleDateString('en-CA', { timeZone: ZONE })
 
+/** Text without tags, however they are nested. The result is still escaped before it is shown. */
+export function stripTags(html) {
+  let text = html
+  let before
+  do {
+    before = text
+    text = before.replace(/<[^>]*>/g, '')
+  } while (text !== before)
+  return text
+}
+
 const show = (date, options) =>
   new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', ...options })
 
@@ -291,8 +302,7 @@ export function eventMain(event, day) {
 }
 
 export function describe(event) {
-  const text = (event.body ?? event.recording?.text ?? '')
-    .replace(/<[^>]+>/g, '')
+  const text = stripTags(event.body ?? event.recording?.text ?? '')
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
@@ -336,9 +346,9 @@ export function searchEntry(event) {
     t: event.title + (event.subtitle ? ` ${event.subtitle}` : ''),
     u: `event/${event.slug}/`,
     d: listDate(event.date),
-    x: (event.body ?? event.recording?.text ?? '')
-      .replace(/<\/(p|li|h\d|div)>|<br\b[^>]*>/g, ' ')
-      .replace(/<[^>]+>/g, '')
+    x: stripTags(
+      (event.body ?? event.recording?.text ?? '').replace(/<\/(p|li|h\d|div)>|<br\b[^>]*>/g, ' $&')
+    )
       .replace(/&nbsp;/g, ' ')
       .replace(/&amp;/g, '&')
       .replace(/\s+/g, ' ')
