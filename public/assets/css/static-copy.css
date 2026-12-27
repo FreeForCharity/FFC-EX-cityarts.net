@@ -45,3 +45,18 @@ table.affiliates { border-collapse: collapse; width: 612px; max-width: 100%; fon
   #ffc-standard-footer { padding-bottom: 64px !important; }
 }
 .single-events .venue { margin: 8px 0; }
+/* Two ways to give, side by side: the charity's own and a Zeffy form. */
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 24px 0; }
+.way { border: 1px solid #999; padding: 4px 22px 12px; min-width: 0; }
+.way h4 { margin: 20px 0 8px; }
+.way ol { padding-left: 22px; }
+.way pre { white-space: pre-wrap; }
+.sample-note { background: #fff4d6; border-left: 4px solid #8a5a00; padding: 8px 12px; }
+.sample-form { position: relative; border: 2px dashed #767676; background: #f5f5f5; padding: 44px 20px 20px; color: #595959; }
+.sample-tag { position: absolute; top: 0; right: 0; background: #595959; color: #fff; font-weight: bold; padding: 4px 12px; text-transform: uppercase; }
+.sample-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.sample-row span, .sample-field { flex: 1; border: 1px solid #999; background: #fff; padding: 9px 6px; text-align: center; }
+.sample-field { text-align: left; margin-bottom: 8px; padding-left: 12px; }
+.sample-button { background: #d5d5d5; padding: 11px; text-align: center; font-weight: bold; }
+.zeffy-form { display: block; width: 100%; height: 1100px; border: 0; }
+@media (max-width: 800px) { .ways { grid-template-columns: 1fr; } }
