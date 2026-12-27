@@ -11,7 +11,8 @@ www.cityarts.net; nothing here changes it.
 - **Not copied:** single pages and audio for past events, the older pages of the past-event and
   audio lists, and anything that needs a server (site search, giving and membership forms, the
   contact form, the poster shop). Those links open the live site
-- **Fonts:** loaded from City Arts & Lectures' own Adobe Fonts kit, under their licence
+- **Fonts:** Libre Franklin, a free font close to the Benton Sans on the live site. The files and
+  their licence (SIL Open Font License 1.1) are in `public/assets/fonts/`; nothing loads from Adobe
 
 ## Manage this site
 
