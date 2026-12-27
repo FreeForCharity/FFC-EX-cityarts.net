@@ -56,6 +56,7 @@ export function parseFeed(xml) {
     const date = new Date(field(item, 'pubDate'))
     const title = plainText(field(item, 'title')).replace(/\n/g, ' ')
     const id = field(item, 'guid') || audio
+    const picture = item.match(/<itunes:image\b[^>]*\bhref="(https:[^"]+)"/)
     if (!title || !audio.startsWith('https://') || Number.isNaN(date.getTime())) continue
     shows.push({
       id,
@@ -63,6 +64,7 @@ export function parseFeed(xml) {
       date: date.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }),
       seconds: seconds(field(item, 'itunes:duration')),
       audio,
+      ...(picture && { image: decode(picture[1]) }),
       text: plainText(field(item, 'content:encoded') || field(item, 'description')),
     })
   }

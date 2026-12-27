@@ -60,3 +60,21 @@ table.affiliates { border-collapse: collapse; width: 612px; max-width: 100%; fon
 .sample-button { background: #d5d5d5; padding: 11px; text-align: center; font-weight: bold; }
 .zeffy-form { display: block; width: 100%; height: 1100px; border: 0; }
 @media (max-width: 800px) { .ways { grid-template-columns: 1fr; } }
+/* Recordings, the list by year and the search page. */
+.single-events .audio_player { clear: none; margin: 14px 0 6px; }
+.audio_player audio { width: 100%; max-width: 480px; display: block; }
+.audio_links .length { margin-left: 14px; }
+.single-events .subtitle { font-weight: bold; }
+.year-links a { display: inline-block; padding: 4px 8px 4px 0; }
+.archive-list { list-style: none; margin: 0 0 30px; padding: 0; columns: 2; column-gap: 40px; }
+.archive-list li { break-inside: avoid; display: flex; flex-wrap: wrap; gap: 0 10px; padding: 5px 0; border-bottom: 1px solid #ddd; }
+.archive-list .col { flex: 0 0 auto; width: 116px; white-space: nowrap; }
+.archive-list a { flex: 1 1 160px; }
+.no-audio { color: #595959; font-size: 0.85em; }
+.search-page { display: flex; max-width: 480px; }
+.search-page .text { flex: 1; min-width: 0; padding: 8px; font-size: 16px; border: 1px solid #333; }
+.search-page .button { box-shadow: none; padding: 8px 20px; }
+.result { margin: 0 0 22px; max-width: 760px; }
+.result h3 { margin: 0; }
+.result p { margin: 4px 0; }
+@media (max-width: 800px) { .archive-list { columns: 1; } }
