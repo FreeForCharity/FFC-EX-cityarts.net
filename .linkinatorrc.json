@@ -1,5 +1,7 @@
 {
   "skip": [
+    "^https?://([a-z0-9-]+\\.)?cityarts\\.net/.*",
+    "^https?://([a-z0-9-]+\\.)?sfcityarts\\.org/.*",
     "^https://freeforcharity\\.github\\.io/.*",
     "^https://ffcworkingsite1\\.org/.*",
     "^https://github.com/(?!FreeForCharity/FFC_Single_Page_Template).*",

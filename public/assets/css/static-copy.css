@@ -1,6 +1,8 @@
 /* Only what the static copy adds to the theme's own stylesheet. */
 #preview-note { background: #2d2926; color: #fff; font-size: 13px; line-height: 1.4; padding: 5px 12px; text-align: center; }
 #preview-note a { color: #fff; text-decoration: underline; }
+/* The pictures carry their size so the page doesn't jump; keep their shape. */
+.slide img, .event-photo { height: auto; }
 main:focus { outline: none; }
 #donate-bar h2 a { display: block; }
 .js #donate-bar h2.plain { cursor: pointer; }
@@ -26,3 +28,10 @@ table.affiliates { border-collapse: collapse; width: 612px; max-width: 100%; fon
 .map-embed { display: block; width: 100%; height: 420px; margin-bottom: 26px; }
 @media (max-width: 980px) { .store-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; padding-left: 0; padding-right: 0; } }
 @media (max-width: 650px) { .content2 .alignleft, .content2 .alignright { float: none; width: auto !important; } }
+@media (max-width: 1080px) { .content2 { clear: both; } }
+/* The bar at the bottom of the window covers the end of the page: leave the room under the last strip. */
+@media (min-width: 1081px) {
+  .bannerClosed #footer { padding-bottom: 20px; }
+  #ffc-standard-footer { padding-bottom: 64px !important; }
+}
+.single-events .venue { margin: 8px 0; }
