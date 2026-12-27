@@ -4,6 +4,7 @@
 /* The pictures carry their size so the page doesn't jump; keep their shape. */
 .slide img, .event-photo { height: auto; }
 main:focus { outline: none; }
+.slick-arrow:focus-visible, .slick-dots button:focus-visible { outline: 2px solid rgb(194, 28, 36) !important; outline-offset: 2px; }
 #donate-bar h2 a { display: block; }
 .js #donate-bar h2.plain { cursor: pointer; }
 .live-form { border: 1px solid #999; background: #f5f5f5; margin: 24px 0; padding: 4px 20px; }

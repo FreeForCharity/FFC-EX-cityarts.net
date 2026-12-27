@@ -16,9 +16,10 @@
 
     $toggle.on('click', function () {
       var open = $header.toggleClass('menu-open').hasClass('menu-open')
-      $toggle
-        .toggleClass('open', !open)
-        .attr({ 'aria-expanded': open, 'aria-label': open ? 'close navigation' : 'open navigation' })
+      $toggle.toggleClass('open', !open).attr({
+        'aria-expanded': open,
+        'aria-label': open ? 'close navigation' : 'open navigation',
+      })
     })
 
     // Top items only open their list, as on the live site.
@@ -46,14 +47,31 @@
       }
     })
 
-    // "Never miss a show" bar.
-    $('#donate-bar h2').on('click', function (e) {
+    // "Never miss a show" bar. Where it is only a link to the Donations page, leave it one.
+    $('#donate-bar h2:not(.plain)').on('click', function (e) {
       e.preventDefault()
       $('body').removeClass('bannerClosed')
     })
     $('#donate-close').on('click', function (e) {
       e.preventDefault()
       $('body').addClass('bannerClosed')
+    })
+
+    // Escape closes whatever is open.
+    $(document).on('keydown', function (e) {
+      if (e.key !== 'Escape') return
+      if ($('#searchform').hasClass('show'))
+        $('.searchlink a').first().trigger('click').trigger('focus')
+      if ($header.hasClass('menu-open')) $toggle.trigger('click').trigger('focus')
+      $('body').addClass('bannerClosed')
+    })
+
+    // The slide show makes each slide a stop for the Tab key on top of the links in it.
+    var tidy = function () {
+      $('.slick-slide[tabindex="0"]').removeAttr('tabindex')
+    }
+    $('.hero-carousel, .events-carousel').on('init afterChange', function () {
+      setTimeout(tidy, 0)
     })
 
     if ($('.hero-carousel .slide').length > 1) {
