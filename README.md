@@ -1,10 +1,17 @@
-# FFC Footer-Only Template
+# City Arts & Lectures: static preview of cityarts.net
 
-[![CI - Build and Test](https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template/actions/workflows/ci.yml/badge.svg)](https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template/actions/workflows/ci.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/FreeForCharity/FFC-IN-Footer_Only_Template/badge)](https://scorecard.dev/viewer/?uri=github.com/FreeForCharity/FFC-IN-Footer_Only_Template)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](./LICENSE)
+A static copy of [www.cityarts.net](https://www.cityarts.net/), made by
+[Free For Charity](https://freeforcharity.org) for review. The official site is still
+www.cityarts.net; nothing here changes it.
 
-A focused Next.js template that gives nonprofit websites a professional footer, legal policy pages, cookie compliance, analytics tracking, and team display -- all the backend formality a charity site needs.
+- **Preview:** <https://freeforcharity.github.io/FFC-EX-cityarts.net/> (kept out of search engines)
+- **The copied pages:** `public/`, one folder per page. Styles, scripts and pictures are in
+  `public/assets/`
+- **Policy pages and footer strip:** `src/`, from FFC's Footer-Only Template
+- **Not copied:** single pages and audio for past events, the older pages of the past-event and
+  audio lists, and anything that needs a server (site search, giving and membership forms, the
+  contact form, the poster shop). Those links open the live site
+- **Fonts:** loaded from City Arts & Lectures' own Adobe Fonts kit, under their licence
 
 ## Manage this site
 
@@ -50,7 +57,12 @@ The help section of [Edit your charity's website](https://ffcadmin.org/site-owne
 to reach FFC, including by text message. Please don't post personal details in GitHub issues; this
 repository is public.
 
-## Why This Template Exists
+## About the template
+
+This repository was made from the [FFC Footer-Only Template](https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template). The rest
+of this page is the template's own guide.
+
+### Why This Template Exists
 
 Many nonprofits already have a website design but lack the legal, compliance, and infrastructure pieces that a professional web presence requires. This template provides exactly those pieces so charities can adopt them without building from scratch:
 
